@@ -1,0 +1,44 @@
+<div class="carousel-inner product-links-wap" role="listbox">
+
+    <!--First slide-->
+    <div class="carousel-item active">
+        <div class="row">
+            {% for image in product.images.all %}
+            <div class="col-4">
+                <a href="#">
+                    <img class="card-img img-fluid" src="{{ image.image.url }}" alt="Product Image 1">
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    <!--/.First slide-->
+
+    <!--Second slide-->
+    <div class="carousel-item">
+        <div class="row">
+            {% for image in product.images.all %}
+            <div class="col-4">
+                <a href="#">
+                    <img class="card-img img-fluid" src="{{ image.image.url }}" alt="Product Image 4">
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    <!--/.Second slide-->
+
+    <!--Third slide-->
+    <div class="carousel-item">
+        <div class="row">
+            {% for image in product.images.all %}
+            <div class="col-4">
+                <a href="#">
+                    <img class="card-img img-fluid" src="{{ image.image.url }}" alt="Product Image 7">
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    <!--/.Third slide-->
+    </div>

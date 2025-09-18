@@ -1,0 +1,44 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>
+        {% block title %}
+        {% endblock title %}
+    </title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {% include 'components/_style.html' %}
+<!--
+
+TemplateMo 559 Zay Shop
+
+https://templatemo.com/tm-559-zay-shop
+
+-->
+</head>
+
+<body>
+    <!-- Start Top Nav -->
+    {% include 'components/_topnav.html' %}
+    <!-- Close Top Nav -->
+
+
+    <!-- Header -->
+    {% include 'components/_header.html' %}
+    <!-- Close Header -->
+    {% block main %}
+    {% endblock main %}
+
+
+    <!-- Start Footer -->
+    {% include 'components/_footer.html' %}
+    <!-- End Footer -->
+
+    <!-- Start Script -->
+    {% include 'components/_javascript.html' %}
+    <!-- End Script -->
+</body>
+
+</html>

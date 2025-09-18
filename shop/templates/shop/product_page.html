@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% load static %}
+
+
+{% block title %}
+{{ title }}
+{% endblock title%}
+
+
+{% block main %}
+
+{% include 'shop/components/_product_description.html' %}
+
+{% include 'shop/components/_related_products.html' %}
+
+{% endblock main %}
