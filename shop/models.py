@@ -74,3 +74,46 @@ class Gallery(models.Model):
     class Meta:
         verbose_name = 'Изображение'
         verbose_name_plural = 'Галерея товаров'
+
+
+
+class Order(models.Model):
+    """Customer order paid through Stripe Checkout."""
+
+    class Status(models.TextChoices):
+        PENDING = 'pending', 'Ожидает оплаты'
+        PAID = 'paid', 'Оплачен'
+        CANCELLED = 'cancelled', 'Отменён'
+
+    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name='orders', verbose_name='Покупатель')
+    created_at = models.DateTimeField(auto_now_add=True, verbose_name='Дата создания')
+    status = models.CharField(max_length=20, choices=Status.choices, default=Status.PENDING, verbose_name='Статус')
+    stripe_session_id = models.CharField(max_length=255, blank=True, default='', verbose_name='Stripe session')
+
+    def get_total(self):
+        return sum(item.get_cost() for item in self.items.all())
+
+    def __str__(self):
+        return f'Заказ #{self.pk} ({self.get_status_display()})'
+
+    class Meta:
+        verbose_name = 'Заказ'
+        verbose_name_plural = 'Заказы'
+        ordering = ('-created_at',)
+
+
+class OrderItem(models.Model):
+    order = models.ForeignKey(Order, on_delete=models.CASCADE, related_name='items')
+    product = models.ForeignKey(Product, on_delete=models.PROTECT, related_name='order_items')
+    price = models.FloatField(verbose_name='Цена на момент заказа')
+    quantity = models.PositiveIntegerField(default=1, verbose_name='Количество')
+
+    def get_cost(self):
+        return self.price * self.quantity
+
+    def __str__(self):
+        return f'{self.product} x {self.quantity}'
+
+    class Meta:
+        verbose_name = 'Позиция заказа'
+        verbose_name_plural = 'Позиции заказа'

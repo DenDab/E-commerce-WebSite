@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import Product, Category, Gallery
+from .models import Product, Category, Gallery, Order, OrderItem
 from django.utils.safestring import mark_safe
 
 
@@ -37,10 +37,6 @@ class ProductAdmin(admin.ModelAdmin):
 
     def get_photo(self, obj):
         if obj.images.all():
-            print(obj.images.all(), '-------0')
-            print(obj.images.all()[0], '------1')
-            print(obj.images.all()[0].image, '-------2')
-            print(obj.images.all()[0].image.url, '-------3')
             return mark_safe(f'<img src="{obj.images.all()[0].image.url}" width="75">')
         else:
             return ''
@@ -53,3 +49,16 @@ class ProductAdmin(admin.ModelAdmin):
 admin.site.register(Gallery)
 
 
+
+
+class OrderItemInline(admin.TabularInline):
+    model = OrderItem
+    extra = 0
+    readonly_fields = ('product', 'price', 'quantity')
+
+
+@admin.register(Order)
+class OrderAdmin(admin.ModelAdmin):
+    list_display = ('pk', 'user', 'status', 'created_at')
+    list_filter = ('status',)
+    inlines = (OrderItemInline,)

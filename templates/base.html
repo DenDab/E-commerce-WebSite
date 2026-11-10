@@ -28,6 +28,13 @@ https://templatemo.com/tm-559-zay-shop
     <!-- Header -->
     {% include 'components/_header.html' %}
     <!-- Close Header -->
+    {% if messages %}
+    <div class="container mt-3">
+        {% for message in messages %}
+        <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags }}{% endif %}" role="alert">{{ message }}</div>
+        {% endfor %}
+    </div>
+    {% endif %}
     {% block main %}
     {% endblock main %}
 

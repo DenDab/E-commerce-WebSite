@@ -21,7 +21,7 @@
                             </ul>
 
                             <h6>Description:</h6>
-                            <p>{{ product.description }}</p>
+                            <p>{{ product.info }}</p>
                             <ul class="list-inline">
                                 <li class="list-inline-item">
                                     <h6>Avaliable Color :</h6>
@@ -39,30 +39,27 @@
                                 </li>
                             </ul>
 
-                            <form action="" method="GET">
-                                <input type="hidden" name="product-title" value="Activewear">
-                                <div class="row">
+                            {% if product.quantity > 0 %}
+                            <form action="{% url 'cart_add' product.slug %}" method="POST">
+                                {% csrf_token %}
+                                <div class="row pb-3">
                                     <div class="col-auto">
-                                        <ul class="list-inline pb-3">
-                                            <li class="list-inline-item">Size :
-                                                <input type="hidden" name="product-size" id="product-size" value="S">
-                                            </li>
-                                            <li class="list-inline-item"><span class="btn btn-success btn-size">S</span></li>
-                                            <li class="list-inline-item"><span class="btn btn-success btn-size">M</span></li>
-                                            <li class="list-inline-item"><span class="btn btn-success btn-size">L</span></li>
-                                            <li class="list-inline-item"><span class="btn btn-success btn-size">XL</span></li>
-                                        </ul>
+                                        <label for="quantity">Quantity</label>
+                                        <input type="number" id="quantity" name="quantity" value="1" min="1" max="{{ product.quantity }}" class="form-control">
                                     </div>
                                 </div>
                                 <div class="row pb-3">
                                     <div class="col d-grid">
-                                        <button type="submit" class="btn btn-success btn-lg" name="submit" value="buy">Buy</button>
+                                        <button type="submit" class="btn btn-success btn-lg" name="buy" value="1">Buy</button>
                                     </div>
                                     <div class="col d-grid">
-                                        <button type="submit" class="btn btn-success btn-lg" name="submit" value="addtocard">Add To Cart</button>
+                                        <button type="submit" class="btn btn-success btn-lg">Add To Cart</button>
                                     </div>
                                 </div>
                             </form>
+                            {% else %}
+                            <p class="text-danger"><strong>Out of stock</strong></p>
+                            {% endif %}
 
                         </div>
                     </div>

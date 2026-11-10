@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ title }}{% endblock title %}
+
+{% block main %}
+<div class="container py-5">
+    <h1 class="h2 pb-4">Cart</h1>
+    {% if items %}
+    <table class="table align-middle">
+        <thead>
+            <tr><th>Product</th><th>Price</th><th style="width: 160px;">Quantity</th><th>Cost</th><th></th></tr>
+        </thead>
+        <tbody>
+            {% for item in items %}
+            <tr>
+                <td><a href="{{ item.product.get_absolute_url }}">{{ item.product }}</a></td>
+                <td>${{ item.product.price }}</td>
+                <td>
+                    <form action="{% url 'cart_update' item.product.slug %}" method="POST" class="d-flex gap-2">
+                        {% csrf_token %}
+                        <input type="number" name="quantity" value="{{ item.quantity }}" min="0" max="{{ item.product.quantity }}" class="form-control">
+                        <button type="submit" class="btn btn-outline-success">OK</button>
+                    </form>
+                </td>
+                <td>${{ item.cost }}</td>
+                <td>
+                    <form action="{% url 'cart_remove' item.product.slug %}" method="POST">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-outline-danger">Remove</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <p class="h4 text-end">Total: ${{ total }}</p>
+    <form action="{% url 'checkout' %}" method="POST" class="text-end">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-success btn-lg">Pay with card</button>
+    </form>
+    {% else %}
+    <p>Your cart is empty. <a href="{% url 'index' %}">Continue shopping</a></p>
+    {% endif %}
+</div>
+{% endblock main %}

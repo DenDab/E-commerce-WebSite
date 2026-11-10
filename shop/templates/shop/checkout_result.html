@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ title }}{% endblock title %}
+
+{% block main %}
+<div class="container py-5 text-center">
+    {% if success %}
+    <h1 class="h2">Thank you! Your payment was received.</h1>
+    <p>Your order is being processed.</p>
+    {% else %}
+    <h1 class="h2">Payment was cancelled.</h1>
+    <p>Your cart is still saved. <a href="{% url 'cart_detail' %}">Back to cart</a></p>
+    {% endif %}
+    <a class="btn btn-success mt-3" href="{% url 'index' %}">Continue shopping</a>
+</div>
+{% endblock main %}
