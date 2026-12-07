@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+{% load shop_tags %}
+
+{% block title %}
+{{ title }}
+{% endblock title %}
+
+{% block main %}
+{% get_sorted as sorters %}
+<div class="container py-5">
+    <div class="row">
+
+        <div class="col-lg-3">
+            <h1 class="h2 pb-4">Categories</h1>
+            <ul class="list-unstyled templatemo-accordion">
+                <li class="pb-3">
+                    <ul class="list-unstyled pl-3">
+                        <li><a class="text-decoration-none {% if not current_category %}fw-bold{% endif %}" href="{% url 'shop' %}">All products</a></li>
+                        {% for cat in categories %}
+                        <li><a class="text-decoration-none {% if cat == current_category %}fw-bold{% endif %}" href="?category={{ cat.slug }}">{{ cat }}</a></li>
+                        {% endfor %}
+                    </ul>
+                </li>
+            </ul>
+
+            {% for key in sorters %}
+            <ul class="list-unstyled templatemo-accordion">
+                <li class="pb-3">
+                    <span class="d-flex justify-content-between h3">{{ key.title }}</span>
+                    <ul class="list-unstyled pl-3">
+                        {% for sorter in key.sorters %}
+                        <li><a class="text-decoration-none" href="?{% if current_category %}category={{ current_category.slug }}&{% endif %}sort={{ sorter.0 }}">{{ sorter.1 }}</a></li>
+                        {% endfor %}
+                    </ul>
+                </li>
+            </ul>
+            {% endfor %}
+        </div>
+
+        <div class="col-lg-9">
+            <h1 class="h2 pb-4">{% if current_category %}{{ current_category }}{% else %}All products{% endif %}</h1>
+            <div class="row">
+                {% for product in products %}
+                <div class="col-md-4">
+                    {% include 'shop/components/_product_card.html' %}
+                </div>
+                {% empty %}
+                <p>There are no products in this category yet.</p>
+                {% endfor %}
+            </div>
+
+            {% if is_paginated %}
+            <div class="row">
+                <ul class="pagination pagination-lg justify-content-end">
+                    {% for num in paginator.page_range %}
+                    <li class="page-item {% if num == page_obj.number %}disabled{% endif %}">
+                        <a class="page-link rounded-0 mr-3 shadow-sm border-top-0 border-left-0 {% if num == page_obj.number %}active{% else %}text-dark{% endif %}"
+                           href="?page={{ num }}{% if current_category %}&category={{ current_category.slug }}{% endif %}{% if request.GET.sort %}&sort={{ request.GET.sort|urlencode }}{% endif %}">{{ num }}</a>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+            {% endif %}
+        </div>
+
+    </div>
+</div>
+{% endblock main %}

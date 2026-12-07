@@ -14,7 +14,7 @@
             {% for item in items %}
             <tr>
                 <td><a href="{{ item.product.get_absolute_url }}">{{ item.product }}</a></td>
-                <td>${{ item.product.price }}</td>
+                <td>${{ item.product.price|floatformat:2 }}</td>
                 <td>
                     <form action="{% url 'cart_update' item.product.slug %}" method="POST" class="d-flex gap-2">
                         {% csrf_token %}
@@ -22,7 +22,7 @@
                         <button type="submit" class="btn btn-outline-success">OK</button>
                     </form>
                 </td>
-                <td>${{ item.cost }}</td>
+                <td>${{ item.cost|floatformat:2 }}</td>
                 <td>
                     <form action="{% url 'cart_remove' item.product.slug %}" method="POST">
                         {% csrf_token %}
@@ -33,7 +33,7 @@
             {% endfor %}
         </tbody>
     </table>
-    <p class="h4 text-end">Total: ${{ total }}</p>
+    <p class="h4 text-end">Total: ${{ total|floatformat:2 }}</p>
     <form action="{% url 'checkout' %}" method="POST" class="text-end">
         {% csrf_token %}
         <button type="submit" class="btn btn-success btn-lg">Pay with card</button>

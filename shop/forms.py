@@ -10,6 +10,20 @@ class LoginForm(AuthenticationForm):
     password = forms.CharField(widget=forms.PasswordInput(attrs={'class': 'form-control',
                                                                  'placeholder': 'Password'}))
 
+class ContactForm(forms.ModelForm):
+    """Contact page form."""
+
+    class Meta:
+        model = ContactMessage
+        fields = ('name', 'email', 'subject', 'message')
+        widgets = {
+            'name': forms.TextInput(attrs={'class': 'form-control mt-1', 'placeholder': 'Name'}),
+            'email': forms.EmailInput(attrs={'class': 'form-control mt-1', 'placeholder': 'Email'}),
+            'subject': forms.TextInput(attrs={'class': 'form-control mt-1', 'placeholder': 'Subject'}),
+            'message': forms.Textarea(attrs={'class': 'form-control mt-1', 'placeholder': 'Message', 'rows': 8}),
+        }
+
+
 class RegisterForm(UserCreationForm):
     """Register user form."""
 

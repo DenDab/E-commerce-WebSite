@@ -2,34 +2,34 @@
         <div class="container pb-5">
             <div class="row">
                 <div class="col-lg-5 mt-5">
-                    <div class="card mb-3">
-                        <img class="card-img img-fluid" src="assets/img/product_single_10.jpg" alt="Card image cap" id="product-detail">
+                    {% with images=product.images.all %}
+                    <div class="card mb-3 product-main-photo">
+                        <img class="card-img" src="{{ product.get_first_photo }}" alt="{{ product }}" id="product-detail">
                     </div>
-                    <div class="row">
-                        <!--Start Controls-->
-                        <div class="col-1 align-self-center">
-                            <a href="#multi-item-example" role="button" data-bs-slide="prev">
+                    {% if images|length > 1 %}
+                    <div class="row align-items-center">
+                        <div class="col-1 text-center">
+                            {% if images|length > 3 %}
+                            <a href="#product-gallery" role="button" data-bs-slide="prev">
                                 <i class="text-dark fas fa-chevron-left"></i>
-                                <span class="sr-only">Previous</span>
+                                <span class="visually-hidden">Previous</span>
                             </a>
+                            {% endif %}
                         </div>
-                        <!--End Controls-->
-                        <!--Start Carousel Wrapper-->
-                        <div id="multi-item-example" class="col-10 carousel slide carousel-multi-item" data-bs-ride="carousel">
-                            <!--Start Slides-->
+                        <div id="product-gallery" class="col-10 carousel slide" data-bs-interval="false">
                             {% include 'shop/components/_product_slider.html' %}
-                            <!--End Slides-->
                         </div>
-                        <!--End Carousel Wrapper-->
-                        <!--Start Controls-->
-                        <div class="col-1 align-self-center">
-                            <a href="#multi-item-example" role="button" data-bs-slide="next">
+                        <div class="col-1 text-center">
+                            {% if images|length > 3 %}
+                            <a href="#product-gallery" role="button" data-bs-slide="next">
                                 <i class="text-dark fas fa-chevron-right"></i>
-                                <span class="sr-only">Next</span>
+                                <span class="visually-hidden">Next</span>
                             </a>
+                            {% endif %}
                         </div>
-                        <!--End Controls-->
                     </div>
+                    {% endif %}
+                    {% endwith %}
                 </div>
                 <!-- col end -->
                 {% include 'shop/components/_product_detail.html' %}

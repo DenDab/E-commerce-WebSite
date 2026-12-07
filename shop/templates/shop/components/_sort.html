@@ -28,7 +28,7 @@
         </a>
         <ul class="collapse show list-unstyled pl-3">
             {% for sorter in key.sorters %}
-            <li><a class="text-decoration-none" href="?sort={{ sorter.0 }}">{{ sorter.1 }}</a></li>
+            <li><a class="text-decoration-none" href="?{% if request.GET.type %}type={{ request.GET.type|urlencode }}&{% endif %}sort={{ sorter.0 }}">{{ sorter.1 }}</a></li>
             {% endfor %}
         </ul>
     </li>

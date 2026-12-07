@@ -3,10 +3,10 @@ from django.urls import reverse
 from django.contrib.auth.models import User
 
 class Category(models.Model):
-    title = models.CharField(max_length=150, verbose_name="Наименование категории")
-    image = models.ImageField(upload_to='categories/', null=True, blank=True, verbose_name="Изображение")
+    title = models.CharField(max_length=150, verbose_name="Category name")
+    image = models.ImageField(upload_to='categories/', null=True, blank=True, verbose_name="Image")
     slug = models.SlugField(unique=True, null=True)
-    parent = models.ForeignKey('self', on_delete=models.CASCADE, null=True, blank=True, verbose_name='Категория', related_name='subcategories')
+    parent = models.ForeignKey('self', on_delete=models.CASCADE, null=True, blank=True, verbose_name='Parent category', related_name='subcategories')
 
 
     def get_absolute_url(self):
@@ -19,10 +19,10 @@ class Category(models.Model):
 
 
     def __repr__(self):
-        return f'Категория: pk={self.pk}, title={self.title}'
+        return f'Category: pk={self.pk}, title={self.title}'
 
     def get_parent_category_photo(self):
-        """Для получения картинки родительской"""
+        """Category image URL, or a placeholder if there is none"""
         if self.image:
             return self.image.url
         else:
@@ -30,20 +30,20 @@ class Category(models.Model):
 
 
     class Meta:
-        verbose_name = 'Категория'
-        verbose_name_plural = 'Категории'
+        verbose_name = 'Category'
+        verbose_name_plural = 'Categories'
 
 class Product(models.Model):
-    title = models.CharField(max_length=255, verbose_name='Наименование товара')
-    price = models.FloatField(verbose_name='Цена')
-    created_at = models.DateTimeField(auto_now_add=True, verbose_name='Дата создания')
-    watched = models.IntegerField(default=0, verbose_name='Просмотры')
-    quantity = models.IntegerField(default=0, verbose_name='Количество на складе')
-    info =models.TextField(default='Описание', verbose_name='Описание товара')
-    category = models.ForeignKey(Category, on_delete=models.CASCADE, verbose_name='Категория', related_name='products')
+    title = models.CharField(max_length=255, verbose_name='Product name')
+    price = models.FloatField(verbose_name='Price')
+    created_at = models.DateTimeField(auto_now_add=True, verbose_name='Created at')
+    watched = models.IntegerField(default=0, verbose_name='Views')
+    quantity = models.IntegerField(default=0, verbose_name='Quantity in stock')
+    info =models.TextField(default='Description', verbose_name='Product description')
+    category = models.ForeignKey(Category, on_delete=models.CASCADE, verbose_name='Category', related_name='products')
     slug = models.SlugField(unique=True, null=True)
-    size = models.IntegerField(default=30, verbose_name='Размер в мм')
-    color = models.CharField(max_length=30, default='Серебро', verbose_name='Цвет/Материал')
+    size = models.IntegerField(default=30, verbose_name='Size (mm)')
+    color = models.CharField(max_length=30, default='Silver', verbose_name='Color/Material')
 
     def get_absolute_url(self):
         return reverse('product_page', kwargs={'slug': self.slug})
@@ -59,21 +59,21 @@ class Product(models.Model):
 
 
     def __repr__(self):
-        return f'Товар: pk={self.pk}, title={self.title}, price={self.price}'
+        return f'Product: pk={self.pk}, title={self.title}, price={self.price}'
 
 
     class Meta:
-        verbose_name = 'Товар'
-        verbose_name_plural = 'Товары'
+        verbose_name = 'Product'
+        verbose_name_plural = 'Products'
 
 
 class Gallery(models.Model):
-    image = models.ImageField(upload_to='products/', verbose_name='Изображение')
+    image = models.ImageField(upload_to='products/', verbose_name='Image')
     product = models.ForeignKey(Product, on_delete=models.CASCADE, related_name='images')
 
     class Meta:
-        verbose_name = 'Изображение'
-        verbose_name_plural = 'Галерея товаров'
+        verbose_name = 'Image'
+        verbose_name_plural = 'Product gallery'
 
 
 
@@ -81,32 +81,49 @@ class Order(models.Model):
     """Customer order paid through Stripe Checkout."""
 
     class Status(models.TextChoices):
-        PENDING = 'pending', 'Ожидает оплаты'
-        PAID = 'paid', 'Оплачен'
-        CANCELLED = 'cancelled', 'Отменён'
+        PENDING = 'pending', 'Awaiting payment'
+        PAID = 'paid', 'Paid'
+        CANCELLED = 'cancelled', 'Cancelled'
 
-    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name='orders', verbose_name='Покупатель')
-    created_at = models.DateTimeField(auto_now_add=True, verbose_name='Дата создания')
-    status = models.CharField(max_length=20, choices=Status.choices, default=Status.PENDING, verbose_name='Статус')
+    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name='orders', verbose_name='Customer')
+    created_at = models.DateTimeField(auto_now_add=True, verbose_name='Created at')
+    status = models.CharField(max_length=20, choices=Status.choices, default=Status.PENDING, verbose_name='Status')
     stripe_session_id = models.CharField(max_length=255, blank=True, default='', verbose_name='Stripe session')
 
     def get_total(self):
         return sum(item.get_cost() for item in self.items.all())
 
     def __str__(self):
-        return f'Заказ #{self.pk} ({self.get_status_display()})'
+        return f'Order #{self.pk} ({self.get_status_display()})'
 
     class Meta:
-        verbose_name = 'Заказ'
-        verbose_name_plural = 'Заказы'
+        verbose_name = 'Order'
+        verbose_name_plural = 'Orders'
+        ordering = ('-created_at',)
+
+
+class ContactMessage(models.Model):
+    """Message sent through the contact page."""
+    name = models.CharField(max_length=100, verbose_name='Name')
+    email = models.EmailField(verbose_name='Email')
+    subject = models.CharField(max_length=200, verbose_name='Subject')
+    message = models.TextField(verbose_name='Message')
+    created_at = models.DateTimeField(auto_now_add=True, verbose_name='Date')
+
+    def __str__(self):
+        return f'{self.name}: {self.subject}'
+
+    class Meta:
+        verbose_name = 'Contact message'
+        verbose_name_plural = 'Contact messages'
         ordering = ('-created_at',)
 
 
 class OrderItem(models.Model):
     order = models.ForeignKey(Order, on_delete=models.CASCADE, related_name='items')
     product = models.ForeignKey(Product, on_delete=models.PROTECT, related_name='order_items')
-    price = models.FloatField(verbose_name='Цена на момент заказа')
-    quantity = models.PositiveIntegerField(default=1, verbose_name='Количество')
+    price = models.FloatField(verbose_name='Price at time of order')
+    quantity = models.PositiveIntegerField(default=1, verbose_name='Quantity')
 
     def get_cost(self):
         return self.price * self.quantity
@@ -115,5 +132,5 @@ class OrderItem(models.Model):
         return f'{self.product} x {self.quantity}'
 
     class Meta:
-        verbose_name = 'Позиция заказа'
-        verbose_name_plural = 'Позиции заказа'
+        verbose_name = 'Order item'
+        verbose_name_plural = 'Order items'

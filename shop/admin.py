@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import Product, Category, Gallery, Order, OrderItem
+from .models import Product, Category, Gallery, Order, OrderItem, ContactMessage
 from django.utils.safestring import mark_safe
 
 
@@ -21,7 +21,7 @@ class CategoryAdmin(admin.ModelAdmin):
         else:
             return 0
 
-    get_products_count.short_description = 'Количество товаров'
+    get_products_count.short_description = 'Products count'
 
 
 
@@ -42,7 +42,7 @@ class ProductAdmin(admin.ModelAdmin):
             return ''
 
 
-    get_photo.short_description = 'Фото'
+    get_photo.short_description = 'Photo'
 
 
 
@@ -62,3 +62,10 @@ class OrderAdmin(admin.ModelAdmin):
     list_display = ('pk', 'user', 'status', 'created_at')
     list_filter = ('status',)
     inlines = (OrderItemInline,)
+
+
+@admin.register(ContactMessage)
+class ContactMessageAdmin(admin.ModelAdmin):
+    list_display = ('name', 'email', 'subject', 'created_at')
+    search_fields = ('name', 'email', 'subject', 'message')
+    readonly_fields = ('name', 'email', 'subject', 'message', 'created_at')

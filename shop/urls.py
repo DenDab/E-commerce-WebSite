@@ -3,6 +3,9 @@ from . import views
 
 urlpatterns = [
     path('', views.Index.as_view(), name='index'),
+    path('shop/', views.Shop.as_view(), name='shop'),
+    path('about/', views.About.as_view(), name='about'),
+    path('contact/', views.contact, name='contact'),
     path('category/<slug:slug>/', views.SubCategories.as_view(), name='category_detail'),
     path('product/<slug:slug>/', views.ProductPage.as_view(), name='product_page'),
 

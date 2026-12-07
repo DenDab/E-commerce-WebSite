@@ -1,44 +1,17 @@
 <div class="carousel-inner product-links-wap" role="listbox">
-
-    <!--First slide-->
-    <div class="carousel-item active">
+    {% for image in images %}
+    {% if forloop.counter0|divisibleby:3 %}
+    <div class="carousel-item {% if forloop.first %}active{% endif %}">
         <div class="row">
-            {% for image in product.images.all %}
+    {% endif %}
             <div class="col-4">
-                <a href="#">
-                    <img class="card-img img-fluid" src="{{ image.image.url }}" alt="Product Image 1">
+                <a href="{{ image.image.url }}" class="product-thumb {% if forloop.first %}active{% endif %}">
+                    <img class="card-img img-fluid" src="{{ image.image.url }}" alt="{{ product }}, photo {{ forloop.counter }}">
                 </a>
             </div>
-            {% endfor %}
+    {% if forloop.counter|divisibleby:3 or forloop.last %}
         </div>
     </div>
-    <!--/.First slide-->
-
-    <!--Second slide-->
-    <div class="carousel-item">
-        <div class="row">
-            {% for image in product.images.all %}
-            <div class="col-4">
-                <a href="#">
-                    <img class="card-img img-fluid" src="{{ image.image.url }}" alt="Product Image 4">
-                </a>
-            </div>
-            {% endfor %}
-        </div>
-    </div>
-    <!--/.Second slide-->
-
-    <!--Third slide-->
-    <div class="carousel-item">
-        <div class="row">
-            {% for image in product.images.all %}
-            <div class="col-4">
-                <a href="#">
-                    <img class="card-img img-fluid" src="{{ image.image.url }}" alt="Product Image 7">
-                </a>
-            </div>
-            {% endfor %}
-        </div>
-    </div>
-    <!--/.Third slide-->
-    </div>
+    {% endif %}
+    {% endfor %}
+</div>
